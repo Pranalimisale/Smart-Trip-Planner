@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trip Planner | Plan Your Perfect Day</title>
+    <meta name="description" content="Create a personalized city itinerary with local places, travel time, and plans tailored to your mood and schedule.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/">
+        <span class="brand-mark">A</span>
+        <span>AI Trip Planner</span>
+    </a>
+    <nav class="nav">
+        <a href="#planner">Plan</a>
+        <a href="#results">Route</a>
+        <a href="#places-preview">Places</a>
+        <a href="#saved">Saved</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">
+            <span aria-hidden="true">☾</span>
+            <span class="theme-toggle-label">Dark mode</span>
+        </button>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-media" aria-label="Scenic city sunset"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <p class="eyebrow">AI-powered local day planner</p>
+            <h1>Make your next day feel planned, local, and special.</h1>
+            <p class="hero-text">
+                Pick your mood and get a smart route for local cafes, heritage, nature, shopping,
+                dessert, and places worth discovering.
+            </p>
+            <div class="hero-actions">
+                <a class="primary-btn" href="#planner">Create my route</a>
+                <button class="glass-btn" id="surpriseBtn" type="button">Surprise me</button>
+            </div>
+            <div class="hero-metrics">
+                <div><strong>Local</strong><span>Recommendations</span></div>
+                <div><strong>2</strong><span>Cities</span></div>
+                <div><strong>1-5</strong><span>Trip days</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-strip" id="places-preview" aria-label="Explore local places"></section>
+
+    <section class="planner-layout" id="planner">
+        <form class="planner-card reveal" id="tripForm">
+            <div class="section-heading compact">
+                <p class="eyebrow">Build your plan</p>
+                <h2>Plan a route that fits your mood.</h2>
+            </div>
+
+            <fieldset>
+                <legend>Mood</legend>
+                <div class="mood-grid">
+                    <label><input type="radio" name="mood" value="date" checked><span>Date</span></label>
+                    <label><input type="radio" name="mood" value="trekking"><span>Trekking / Adventure</span></label>
+                    <label><input type="radio" name="mood" value="sunset"><span>Sunset</span></label>
+                    <label><input type="radio" name="mood" value="shopping"><span>Shopping</span></label>
+                    <label><input type="radio" name="mood" value="dessert"><span>Dessert</span></label>
+                    <label><input type="radio" name="mood" value="surprise"><span>Surprise</span></label>
+                </div>
+            </fieldset>
+
+            <div class="form-grid">
+                <label>
+                    Budget
+                    <select name="budget">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="premium">Premium</option>
+                    </select>
+                </label>
+                <label>
+                    Travel mode
+                    <select name="travelMode">
+                        <option value="walking">Walking</option>
+                        <option value="bike">Bike</option>
+                        <option value="car" selected>Car</option>
+                        <option value="public transport">Public transport</option>
+                    </select>
+                </label>
+                <label>
+                    City
+                    <select name="city" id="citySelect">
+                        <option value="Amravati" selected>Amravati</option>
+                        <option value="Pune">Pune</option>
+                    </select>
+                </label>
+            </div>
+
+            <fieldset class="duration-fieldset">
+                <legend>Trip Duration</legend>
+                <div class="duration-toggle">
+                    <label><input type="radio" name="durationUnit" value="hours" checked><span>Hours</span></label>
+                    <label><input type="radio" name="durationUnit" value="days"><span>Days</span></label>
+                </div>
+                <label id="hoursDuration">
+                    Hours
+                    <select name="hoursValue">
+                        <option value="2">2 hours</option>
+                        <option value="3">3 hours</option>
+                        <option value="4" selected>4 hours</option>
+                        <option value="6">6 hours</option>
+                        <option value="8">8 hours</option>
+                        <option value="10">10 hours</option>
+                        <option value="12">12 hours</option>
+                    </select>
+                </label>
+                <label id="daysDuration" hidden>
+                    Days
+                    <select name="daysValue" disabled>
+                        <option value="1" selected>1 day</option>
+                        <option value="2">2 days</option>
+                        <option value="3">3 days</option>
+                        <option value="4">4 days</option>
+                        <option value="5">5 days</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <label class="trip-date-label">
+                Trip date
+                <input id="tripDate" name="tripDate" type="date" required>
+            </label>
+
+            <div class="location-row">
+                <button class="secondary-btn" id="locationBtn" type="button">Use my location</button>
+                <p id="locationStatus">City center is active. Use your location to sort by nearby places.</p>
+            </div>
+
+            <button class="primary-btn full" type="submit">Generate itinerary</button>
+        </form>
+
+        <aside class="planner-side reveal">
+            <div class="map-panel">
+                <div id="map">
+                    <div class="map-placeholder">
+                        <span></span>
+                        <strong>City map</strong>
+                        <p>Add a Google Maps API key to show live routes and nearby searches.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-panel">
+                <span>Local planning logic</span>
+                <p>Recommendations are ranked by your mood, budget, travel mode, trip duration, and distance.</p>
+            </div>
+        </aside>
+    </section>
+
+    <section class="results" id="results">
+        <div class="section-heading reveal">
+            <p class="eyebrow">Generated route</p>
+            <h2 id="resultTitle">Your trip plan is ready to build.</h2>
+            <p id="resultVibe">Your route will include timings, budget, travel estimates, and local places.</p>
+        </div>
+        <p class="weather-note">Weather is a forecast. Check local conditions before you travel.</p>
+        <div class="weather-warning" id="weatherWarning" role="status" aria-live="polite" hidden>
+            <strong>Weather may stop you from reaching some places.</strong>
+            <p id="weatherWarningDetails"></p>
+            <div class="weather-actions">
+                <button class="secondary-btn" id="indoorPlanBtn" type="button">Re-plan with indoor places</button>
+                <button class="text-btn" id="chooseAnotherDayBtn" type="button">Choose another day</button>
+            </div>
+            <small>Weather is a forecast. Check local conditions before you travel.</small>
+        </div>
+
+        <div class="stats reveal">
+            <div><span>Budget</span><strong id="budgetText">--</strong></div>
+            <div><span>Total time</span><strong id="totalDurationText">--</strong></div>
+            <div><span>Travel distance</span><strong id="totalDistanceText">--</strong></div>
+            <div><span>Travel time</span><strong id="travelText">--</strong></div>
+            <div><span>Weather tip</span><strong id="weatherText">Weather-aware</strong></div>
+        </div>
+
+        <div class="content-grid">
+            <div>
+                <h3 class="block-title">Memory route</h3>
+                <div class="timeline reveal" id="timeline"></div>
+            </div>
+            <div>
+                <h3 class="block-title">Best matches</h3>
+                <div class="place-grid reveal" id="places"></div>
+            </div>
+        </div>
+
+        <div class="section-heading reveal live-heading">
+            <p class="eyebrow">Google Places optional</p>
+            <h2>Live suggestions near you</h2>
+            <p id="liveStatus">Add a Google Maps API key to show live cafes, malls, and nearby spots.</p>
+        </div>
+        <div class="live-list reveal" id="livePlaces"></div>
+
+        <div class="save-actions reveal">
+            <button class="secondary-btn" id="saveBtn" type="button">Save plan</button>
+            <button class="glass-btn light" id="shareBtn" type="button">Share summary</button>
+        </div>
+    </section>
+
+    <section class="saved" id="saved">
+        <div class="section-heading reveal">
+            <p class="eyebrow">Saved</p>
+            <h2>Your latest saved plans</h2>
+        </div>
+        <div class="saved-list reveal" id="savedList"></div>
+    </section>
+</main>
+
+<footer>
+    <p>Frontend: HTML, CSS, JavaScript. Backend: Java Spring Boot. Plan memorable local trips in supported cities.</p>
+</footer>
+
+<script>
+    (() => {
+        let savedTheme = null;
+        try {
+            savedTheme = localStorage.getItem("trip-planner-theme");
+        } catch (error) {
+            console.warn("Saved theme preference is unavailable.", error);
+        }
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+    })();
+</script>
+<script src="/app.js?v=3"></script>
+</body>
+</html>
